@@ -1,0 +1,19 @@
+{
+  "name": "Quincena",
+  "order": 3,
+  "category": "short",
+  "price": "40K",
+  "period": "/quincena",
+  "featured": false,
+  "badge": "",
+  "mathTitle": "",
+  "mathNote": "",
+  "features": [
+    "Acceso por 15 días continuos",
+    "Zonas cardio y musculación",
+    "Asesoría de rutina personalizada",
+    "Flexibilidad total"
+  ],
+  "ctaText": "Ir Quincena",
+  "whatsappMsg": "¡Hola Voltag! 💪 Quiero inscribirme por 1 QUINCENA."
+}

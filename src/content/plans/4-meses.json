@@ -1,0 +1,19 @@
+{
+  "name": "4 Meses",
+  "order": 6,
+  "category": "memberships",
+  "price": "250K",
+  "period": "/4 meses",
+  "featured": false,
+  "badge": "Ahorro",
+  "mathTitle": "",
+  "mathNote": "",
+  "features": [
+    "Todo del plan mensual",
+    "Descuento especial por temporada",
+    "Evaluación y seguimiento físico",
+    "Congelación hasta por 15 días"
+  ],
+  "ctaText": "Aprovechar 4 Meses",
+  "whatsappMsg": "¡Hola Voltag! ⚡ Me interesa el plan de 4 MESES."
+}

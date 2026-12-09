@@ -1,5 +1,32 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /keystatic/
+Disallow: /api/keystatic/
 
-Sitemap: https://voltag-gym.com/sitemap-index.xml
+# AI Search & Assistant Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /keystatic/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /keystatic/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /keystatic/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /keystatic/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /keystatic/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /keystatic/
+
+Sitemap: https://www.voltaggym.com/sitemap-index.xml
+# AI Agent Context: https://www.voltaggym.com/llms.txt

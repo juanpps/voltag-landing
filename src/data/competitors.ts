@@ -27,7 +27,7 @@ export const competitors = [
     slug: 'sector-gym',
     name: 'Sector Gym',
     locationPhrase: 'en tu sector',
-    voltagAdvantage: 'planes desde $70.000 sin costos ocultos y con verdaderos profesionales.',
+    voltagAdvantage: 'planes desde $69.000 sin costos ocultos y con verdaderos profesionales.',
   },
   {
     slug: '360-gym-box',

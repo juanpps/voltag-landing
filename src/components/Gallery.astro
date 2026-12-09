@@ -1,24 +1,14 @@
 ---
-import { Image } from 'astro:assets';
-import galleryNewInterior from '../assets/images/gallery/gym-interior-new.jpg';
-import galleryPersonalTraining from '../assets/images/gallery/garcia-personal-training.jpg';
-import galleryCardio from '../assets/images/gallery/cardio-functional.jpg';
-import gallerySession from '../assets/images/gallery/gym-training-session.jpg';
-import galleryWeights from '../assets/images/gallery/gallery-weights.jpg';
-import galleryReception from '../assets/images/gallery/garcia-reception.jpg';
-import gallerySupplements from '../assets/images/gallery/gallery-supplements.jpg';
-import galleryBrand from '../assets/images/gallery/garcia-brand.jpg';
+import { getKeystaticGallery } from '../utils/keystatic';
 
-const images = [
-  { src: galleryNewInterior, alt: 'Piso de musculación y mancuernas con iluminación hexagonal en Voltag Gym', label: 'Zona Musculación Pro', class: 'gallery__item--wide' },
-  { src: galleryPersonalTraining, alt: 'Entrenamiento guiado con entrenador certificado en Voltag Gym', label: 'Asesoría Personalizada', class: '' },
-  { src: galleryCardio, alt: 'Zona de cardio y entrenamiento funcional', label: 'Cardio & Funcional', class: '' },
-  { src: galleryWeights, alt: 'Rack profesional de mancuernas de alto impacto', label: 'Peso Libre', class: 'gallery__item--tall' },
-  { src: galleryReception, alt: 'Área de recepción y atención a la comunidad Voltag', label: 'Instalaciones', class: '' },
-  { src: gallerySession, alt: 'Sesión activa de entrenamiento en comunidad', label: 'Comunidad Voltag', class: '' },
-  { src: gallerySupplements, alt: 'Estación de suplementos deportivos y bebidas energizantes', label: 'Suplementos', class: '' },
-  { src: galleryBrand, alt: 'Espíritu y marca Voltag Gym en Manzanares Candelaria', label: 'Poder Voltag', class: 'gallery__item--wide' },
-];
+const galleryItems = await getKeystaticGallery();
+const images = galleryItems.map((item) => ({
+  src: item.image,
+  alt: item.alt,
+  label: item.label,
+  class: item.size === 'wide' ? 'gallery__item--wide' : item.size === 'tall' ? 'gallery__item--tall' : '',
+  pos: item.focalPoint,
+}));
 ---
 
 <section class="gallery" id="instalaciones">
@@ -35,13 +25,11 @@ const images = [
     <div class="gallery__grid reveal-stagger reveal">
       {images.map((img) => (
         <div class={`gallery__item ${img.class}`}>
-          <Image
+          <img
             src={img.src}
             alt={img.alt}
-            width={600}
-            height={400}
-            quality={80}
-            format="webp"
+            loading="lazy"
+            style={`object-position: ${img.pos};`}
             class="gallery__img"
           />
           <div class="gallery__overlay"></div>
@@ -65,14 +53,23 @@ const images = [
   .gallery__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 220px;
-    gap: 8px;
+    grid-auto-rows: 240px;
+    gap: 14px;
   }
 
   .gallery__item {
     position: relative;
     overflow: hidden;
     cursor: pointer;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
+    transition: border-color 0.35s, box-shadow 0.35s;
+  }
+
+  .gallery__item:hover {
+    border-color: rgba(225, 29, 38, 0.45);
+    box-shadow: var(--card-shadow-hover);
   }
 
   .gallery__item--wide {
@@ -88,19 +85,19 @@ const images = [
     height: 100%;
     object-fit: cover;
     transition: all 0.7s var(--transition);
-    filter: saturate(0.8) brightness(0.9);
+    filter: saturate(0.96) brightness(0.9) contrast(1.04);
   }
 
   .gallery__item:hover .gallery__img {
-    transform: scale(1.08);
-    filter: saturate(1.05) brightness(0.8);
+    transform: scale(1.06);
+    filter: saturate(1.1) brightness(0.98) contrast(1.06);
   }
 
   .gallery__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(5,5,5,0.75), transparent 60%);
-    opacity: 0;
+    background: linear-gradient(to top, rgba(5,5,5,0.82) 0%, rgba(5,5,5,0.12) 48%, transparent 100%);
+    opacity: 0.65;
     transition: opacity 0.4s;
   }
 

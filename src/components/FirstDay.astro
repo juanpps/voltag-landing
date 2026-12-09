@@ -1,0 +1,134 @@
+---
+---
+
+<section class="first-day" id="primer-dia">
+  <div class="container">
+    <div class="first-day__header reveal">
+      <div class="section-badge">Cero Miedo · Cero Excusas</div>
+      <h2 class="section-title">Así Es Tu <span>Primer Día</span> En Voltag</h2>
+      <p class="section-subtitle">
+        No necesitas experiencia previa ni pagar matrículas absurdas.
+        Desde el minuto uno tienes un equipo real guiando tu proceso.
+      </p>
+    </div>
+
+    <div class="first-day__grid">
+      <article class="first-day__step reveal">
+        <span class="first-day__num">01</span>
+        <h3>Llegas con $0 Matrícula</h3>
+        <p>
+          Eliges el plan que mejor se ajuste a ti (desde pase diario de $10K o mensualidad $69K)
+          sin contratos trampa ni cláusulas de permanencia.
+        </p>
+      </article>
+
+      <article class="first-day__step reveal" style="transition-delay: 0.1s;">
+        <span class="first-day__num">02</span>
+        <h3>García o Bernardo Arman Tu Rutina</h3>
+        <p>
+          Evaluamos tu nivel y tu objetivo (bajar de peso, tonificar o ganar fuerza) y te enseñamos
+          la técnica segura de cada máquina y ejercicio.
+        </p>
+      </article>
+
+      <article class="first-day__step reveal" style="transition-delay: 0.2s;">
+        <span class="first-day__num">03</span>
+        <h3>Entrenas Con Seguimiento Real</h3>
+        <p>
+          Disfrutas 2 pisos equipados de 5:30 AM a 10:00 PM con entrenadores de planta pendientes
+          de ti y una comunidad que celebra tus avances.
+        </p>
+      </article>
+    </div>
+
+    <div class="first-day__cta reveal">
+      <button class="btn btn-primary" onclick="window.dispatchEvent(new Event('open-signup-wizard'))">
+        Agenda Tu Primer Día Gratis de Asesoría
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .first-day {
+    background: var(--black);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .first-day__header {
+    margin-bottom: 52px;
+  }
+
+  .first-day__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+
+  .first-day__step {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, var(--dark-card) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.35s var(--transition), border-color 0.35s, box-shadow 0.35s;
+  }
+
+  .first-day__step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    opacity: 0.7;
+  }
+
+  .first-day__step:hover {
+    transform: translateY(-6px);
+    border-color: rgba(225, 29, 38, 0.45);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .first-day__num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--red);
+    line-height: 1;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .first-day__step h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .first-day__step p {
+    font-size: 0.92rem;
+    color: var(--gray-light);
+    line-height: 1.7;
+  }
+
+  .first-day__cta {
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .first-day__grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+</style>

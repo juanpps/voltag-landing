@@ -1,0 +1,20 @@
+{
+  "name": "Mes",
+  "order": 4,
+  "category": "memberships",
+  "price": "69K",
+  "period": "/mes",
+  "featured": true,
+  "badge": "Más Popular",
+  "mathTitle": "Equivale a .300 x día",
+  "mathNote": "Menos de lo que vale una botella de agua",
+  "features": [
+    "Acceso ilimitado a los 2 pisos",
+    "Horario completo (L-V 5:30AM a 10PM)",
+    "Entrenador de planta siempre disponible",
+    "Zona cardio, peso libre y máquinas",
+    "Sin matrícula ni contratos trampa"
+  ],
+  "ctaText": "Empezar Mensualidad",
+  "whatsappMsg": "¡Hola Voltag! 🔥 Quiero empezar con el plan MENSUAL."
+}

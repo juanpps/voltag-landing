@@ -1,0 +1,19 @@
+{
+  "name": "Semana",
+  "order": 2,
+  "category": "short",
+  "price": "30K",
+  "period": "/semana",
+  "featured": false,
+  "badge": "",
+  "mathTitle": "",
+  "mathNote": "",
+  "features": [
+    "Acceso por 7 días seguidos",
+    "Zonas cardio y musculación",
+    "Guía de ejercicios",
+    "Ideal para visitantes"
+  ],
+  "ctaText": "Ir 1 Semana",
+  "whatsappMsg": "¡Hola Voltag! 💪 Quiero inscribirme por 1 SEMANA."
+}

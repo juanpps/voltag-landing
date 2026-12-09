@@ -1,0 +1,19 @@
+{
+  "name": "Día",
+  "order": 1,
+  "category": "short",
+  "price": "10K",
+  "period": "/día",
+  "featured": false,
+  "badge": "",
+  "mathTitle": "",
+  "mathNote": "",
+  "features": [
+    "Acceso por 1 día",
+    "Zonas cardio y musculación",
+    "Acompañamiento de entrenadores",
+    "Sin inscripción ni permanencia"
+  ],
+  "ctaText": "Entrenar Hoy",
+  "whatsappMsg": "¡Hola Voltag! 💪 Quiero entrenar por el DÍA."
+}

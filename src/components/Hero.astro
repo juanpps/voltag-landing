@@ -1,20 +1,15 @@
 ---
-import PromoTopBanner from './PromoTopBanner.jsx';
-import { Image } from 'astro:assets';
-import heroImg from '../assets/images/hero/hero-gym.jpg';
+import { getSiteMedia, getSiteSettings } from '../utils/keystatic';
 
-
+const media = await getSiteMedia();
+const settings = await getSiteSettings();
 ---
 
-<section class="hero scanlines" id="hero">
+<section class="hero" id="hero">
   <div class="hero__bg">
-    <Image
-      src={heroImg}
+    <img
+      src={media.heroBg}
       alt="Interior de Voltag Gym — Gimnasio profesional en Manzanares Sector 17, Candelaria"
-      width={1920}
-      height={1080}
-      quality={80}
-      format="webp"
       loading="eager"
       fetchpriority="high"
       class="hero__img"
@@ -22,64 +17,83 @@ import heroImg from '../assets/images/hero/hero-gym.jpg';
   </div>
   <div class="hero__overlay"></div>
 
-  <div class="hero__content container">
-    <PromoTopBanner client:load />
-    <div class="hero__badge">
-      <svg class="hero__badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      Since 2024 — Voltag Gym
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <div class="hero__kicker">
+        <span class="hero__kicker-line"></span>
+        Manzanares Sector 17 · Candelaria · L–V 5:30 AM – 10:00 PM
+      </div>
+
+      <h1 class="hero__title">
+        Gimnasio en<br />
+        <span>Manzanares</span>
+      </h1>
+      <p class="hero__eyebrow">Activa Tu Poder Interior · Entrenador Desde el Día 1</p>
+
+      <p class="hero__subtitle">
+        Deja de perder horas viajando a Cali. Entrena en 2 pisos de maquinaria comercial con
+        acompañamiento real de Coach García y Bernardo Serna, sin matrícula ni contratos trampa.
+      </p>
+
+      <div class="hero__ctas">
+        <button class="btn btn-primary" id="hero-cta-primary" onclick="window.dispatchEvent(new Event('open-signup-wizard'))">
+          Empieza hoy — $0 Matrícula
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <a href="#planes" class="btn btn-secondary" id="hero-cta-secondary">
+          Ver Planes ($69K)
+        </a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-number">5.0★</span>
+          <span class="hero__stat-label">+50 Reseñas Google</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">$0</span>
+          <span class="hero__stat-label">Matrícula</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">$69K</span>
+          <span class="hero__stat-label">Mes Completo</span>
+        </div>
+      </div>
     </div>
 
-    <h1 class="hero__title">
-      Gimnasio en<br />
-      <span>Manzanares</span>
-    </h1>
-    <p class="hero__eyebrow">Activa Tu Poder Interior</p>
+    <div class="hero__visual">
+      <div class="hero__card">
+        <img
+          src={media.heroCard}
+          alt="Fachada iluminada de Voltag Gym en Manzanares Sector 17 con luces hexagonales"
+          loading="eager"
+          class="hero__card-img"
+        />
+        <div class="hero__card-shade"></div>
 
-    <p class="hero__subtitle">
-      Para de perder horas viajando a Cali. Voltag Gym trae el nivel de los grandes a tu sector —
-      equipos profesionales, coaches certificados y la energía que necesitas, a minutos de tu casa.
-    </p>
-
-    <div class="hero__ctas">
-      <button class="btn btn-primary" id="hero-cta-primary" onclick="window.dispatchEvent(new Event('open-signup-wizard'))">
-        Empieza hoy
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-      <a href="#instalaciones" class="btn btn-secondary" id="hero-cta-secondary">
-        Ver instalaciones
-      </a>
-    </div>
-
-    <div class="hero__stats">
-      <div class="hero__stat">
-        <span class="hero__stat-number">2+</span>
-        <span class="hero__stat-label">Pisos</span>
-      </div>
-      <div class="hero__stat-divider"></div>
-      <div class="hero__stat">
-        <span class="hero__stat-number">100%</span>
-        <span class="hero__stat-label">Equipado</span>
-      </div>
-      <div class="hero__stat-divider"></div>
-      <div class="hero__stat">
-        <span class="hero__stat-number">2024</span>
-        <span class="hero__stat-label">Since</span>
+        <div class="hero__card-bottom">
+          <div>
+            <strong>Voltag Gym · 2 Pisos</strong>
+            <span>{settings.address}</span>
+          </div>
+          <a href={settings.mapsUrl} target="_blank" rel="noopener noreferrer" class="hero__card-map">
+            Mapa →
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="hero__scroll">
-    <div class="hero__scroll-line"></div>
-    <span>Scroll</span>
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
-    min-height: 100vh;
+    min-height: calc(100svh - 46px);
     display: flex;
     align-items: center;
+    padding: calc(var(--nav-height) + 18px) 0 28px;
     overflow: hidden;
   }
 
@@ -93,96 +107,104 @@ import heroImg from '../assets/images/hero/hero-gym.jpg';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    animation: slowZoom 20s ease-in-out infinite alternate;
-    filter: brightness(0.35) contrast(1.15) saturate(0.8);
+    animation: slowZoom 24s ease-in-out infinite alternate;
+    filter: brightness(0.24) contrast(1.15) saturate(0.7);
   }
 
   .hero__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(5, 5, 5, 0.9) 0%,
-      rgba(5, 5, 5, 0.55) 50%,
-      rgba(212, 25, 32, 0.2) 100%
-    );
+    background:
+      radial-gradient(circle at 75% 35%, rgba(225, 29, 38, 0.16) 0%, transparent 52%),
+      linear-gradient(115deg, rgba(5, 5, 7, 0.95) 0%, rgba(5, 5, 7, 0.78) 55%, rgba(8, 8, 12, 0.88) 100%);
     z-index: 1;
   }
 
-  .hero__content {
+  .hero__grid {
     position: relative;
     z-index: 3;
-    animation: fadeUp 1s ease-out;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 44px;
+    align-items: center;
   }
 
-  .hero__badge {
+  .hero__content {
+    animation: fadeUp 0.75s var(--transition);
+  }
+
+  .hero__kicker {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-family: var(--font-heading);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
     color: var(--red);
-    margin-bottom: 24px;
-    padding: 8px 16px;
-    border: 1px solid rgba(212, 25, 32, 0.4);
-    background: rgba(212, 25, 32, 0.1);
+    margin-bottom: 12px;
   }
 
-  .hero__badge-icon {
-    color: var(--red);
-    animation: float 3s ease-in-out infinite;
+  .hero__kicker-line {
+    width: 28px;
+    height: 2px;
+    background: var(--red);
     flex-shrink: 0;
   }
 
   .hero__title {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 10vw, 7rem);
-    line-height: 0.95;
-    color: var(--white);
-    margin-bottom: 24px;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    line-height: 0.93;
+    letter-spacing: 1px;
+    color: var(--white-pure);
+    margin-bottom: 10px;
   }
 
   .hero__title span {
-    color: var(--red);
-    text-shadow: 0 0 80px var(--red-glow-strong);
+    background: linear-gradient(135deg, #ff3d47 0%, #d41920 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .hero__eyebrow {
     font-family: var(--font-heading);
-    font-size: 1rem;
-    letter-spacing: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 2.8px;
     text-transform: uppercase;
-    color: var(--gray-light);
-    margin: -12px 0 24px 0;
-    opacity: 0.75;
+    color: var(--white);
+    opacity: 0.85;
+    margin-bottom: 12px;
   }
 
   .hero__subtitle {
-    font-size: 1.1rem;
+    font-size: 0.98rem;
     color: var(--gray-light);
-    max-width: 500px;
-    line-height: 1.8;
-    margin-bottom: 40px;
+    max-width: 520px;
+    line-height: 1.65;
+    margin-bottom: 24px;
   }
 
   .hero__ctas {
     display: flex;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 60px;
-  }
-
-  .hero__ctas .btn {
-    text-decoration: none;
+    margin-bottom: 24px;
   }
 
   .hero__stats {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 32px;
+    gap: 24px;
+    padding: 14px 22px;
+    background: rgba(16, 16, 22, 0.82);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--red);
+    border-radius: var(--radius-sm);
+    backdrop-filter: blur(10px);
   }
 
   .hero__stat {
@@ -192,82 +214,156 @@ import heroImg from '../assets/images/hero/hero-gym.jpg';
 
   .hero__stat-number {
     font-family: var(--font-display);
-    font-size: 2rem;
-    color: var(--white);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--white-pure);
   }
 
   .hero__stat-label {
     font-family: var(--font-heading);
     font-size: 0.7rem;
-    letter-spacing: 3px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
     color: var(--gray);
+    margin-top: 3px;
   }
 
   .hero__stat-divider {
     width: 1px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.1);
+    height: 30px;
+    background: var(--border-subtle);
   }
 
-  .hero__scroll {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    z-index: 3;
-  }
-
-  .hero__scroll span {
-    font-family: var(--font-heading);
-    font-size: 0.65rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gray);
-  }
-
-  .hero__scroll-line {
-    width: 1px;
-    height: 40px;
-    background: rgba(230, 57, 70, 0.5);
+  /* ── Visual Showcase Card ─────────────────────────── */
+  .hero__visual {
     position: relative;
-    overflow: hidden;
+    display: flex;
+    justify-content: flex-end;
+    animation: fadeUp 0.9s var(--transition);
   }
 
-  .hero__scroll-line::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
+  .hero__card {
+    position: relative;
     width: 100%;
-    height: 50%;
-    background: var(--red);
-    animation: scrollLine 2s infinite;
+    max-width: 360px;
+    height: min(500px, calc(100svh - 160px));
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    background: var(--dark-card);
   }
 
-  @media (max-width: 900px) {
-    .hero {
-      min-height: 100svh;
+  .hero__card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    transition: transform 0.7s var(--transition);
+  }
+
+  .hero__card:hover .hero__card-img {
+    transform: scale(1.04);
+  }
+
+  .hero__card-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 5, 7, 0.25) 0%,
+      transparent 40%,
+      rgba(5, 5, 7, 0.92) 100%
+    );
+  }
+
+  .hero__card-bottom {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(10, 10, 14, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hero__card-bottom strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white-pure);
+  }
+
+  .hero__card-bottom span {
+    font-size: 0.76rem;
+    color: var(--gray-light);
+  }
+
+  .hero__card-map {
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--red);
+    color: var(--white-pure);
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.25s;
+  }
+
+  .hero__card-map:hover {
+    background: var(--red-intense);
+  }
+
+  @media (max-width: 960px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
 
-    .hero__title {
-      font-size: clamp(2.8rem, 12vw, 4.5rem);
+    .hero__visual {
+      justify-content: center;
+    }
+
+    .hero__card {
+      max-width: 100%;
+      height: 300px;
+    }
+
+    .hero__card-img {
+      object-position: center 26%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      min-height: auto;
+      padding: calc(var(--nav-height) + 22px) 0 40px;
     }
 
     .hero__stats {
-      gap: 20px;
+      width: 100%;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
     }
 
     .hero__stat-number {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
     }
 
-    .hero__scroll {
-      display: none;
+    .hero__ctas .btn {
+      width: 100%;
     }
   }
 </style>

@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import communityImg from '../assets/images/community/community-group.jpg';
-import communityHug from '../assets/images/community/community-hug.jpg';
-import garciaBg from '../assets/images/gallery/garcia-entrance.jpg';
+import { getSiteMedia } from '../utils/keystatic';
+
+const media = await getSiteMedia();
 ---
 
 <section class="community" id="comunidad">
@@ -21,13 +20,11 @@ import garciaBg from '../assets/images/gallery/garcia-entrance.jpg';
 
     <div class="community__grid">
       <div class="community__photo community__photo--main reveal">
-        <Image
-          src={communityImg}
-          alt="Comunidad Voltag Gym — Foto grupal de miembros y equipo"
-          width={800}
-          height={500}
-          quality={80}
-          format="webp"
+        <img
+          src={media.communityMain}
+          alt="Comunidad Voltag Gym — Atletas entrenando bajo luces hexagonales en Manzanares"
+          loading="lazy"
+          style="object-position: center 26%;"
           class="community__img"
         />
         <div class="community__photo-overlay"></div>
@@ -36,28 +33,26 @@ import garciaBg from '../assets/images/gallery/garcia-entrance.jpg';
 
       <div class="community__side">
         <div class="community__photo reveal">
-          <Image
-            src={communityHug}
-            alt="Miembro abrazando al entrenador frente a Voltag Gym"
-            width={400}
-            height={350}
-            quality={80}
-            format="webp"
+          <img
+            src={media.communityTopRight}
+            alt="Celebración en familia dentro de Voltag Gym Manzanares"
+            loading="lazy"
+            style="object-position: center 42%;"
             class="community__img"
           />
           <div class="community__photo-overlay"></div>
+          <div class="community__photo-label">Momentos Voltag</div>
         </div>
         <div class="community__photo reveal">
-          <Image
-            src={garciaBg}
-            alt="Fachada de Voltag Gym en la inauguración"
-            width={400}
-            height={350}
-            quality={80}
-            format="webp"
+          <img
+            src={media.communityBottomRight}
+            alt="Miembro abrazando al entrenador frente a Voltag Gym"
+            loading="lazy"
+            style="object-position: center 25%;"
             class="community__img"
           />
           <div class="community__photo-overlay"></div>
+          <div class="community__photo-label">Trato Humano</div>
         </div>
       </div>
     </div>
@@ -146,14 +141,17 @@ import garciaBg from '../assets/images/gallery/garcia-entrance.jpg';
   .community__grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    grid-template-rows: 340px;
-    gap: 12px;
+    grid-template-rows: 380px;
+    gap: 16px;
     margin-bottom: 48px;
   }
 
   .community__photo {
     position: relative;
     overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
   }
 
   .community__img {
@@ -161,12 +159,12 @@ import garciaBg from '../assets/images/gallery/garcia-entrance.jpg';
     height: 100%;
     object-fit: cover;
     transition: all 0.7s var(--transition);
-    filter: saturate(0.8);
+    filter: saturate(0.96) contrast(1.04);
   }
 
   .community__photo:hover .community__img {
     transform: scale(1.05);
-    filter: saturate(1);
+    filter: saturate(1.08) contrast(1.06);
   }
 
   .community__photo-overlay {

@@ -2,36 +2,64 @@
 import '../styles/global.css';
 import PromoModal from '../components/PromoModal.astro';
 import SignupWizard from '../components/SignupWizard.jsx';
+import MobileStickyBar from '../components/MobileStickyBar.astro';
+import defaultSettings from '../data/settings.json';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
 }
 
-const { 
-  title = 'Voltag Gym — Gimnasio en Manzanares Sector 17 | Candelaria, Valle del Cauca', 
-  description = 'Voltag Gym es el mejor gimnasio en Manzanares Sector 17, Ciudad del Valle, Candelaria. Equipos profesionales, entrenadores certificados, suplementos y la mejor comunidad fitness cerca de Cali. Planes desde $70K. ¡Empieza hoy!',
-  ogImage = '/og-image.jpg'
+const {
+  title = 'Voltag Gym Manzanares | Desde $69K/mes • $0 Matrícula (5★)',
+  description = 'Gimnasio en Manzanares Sector 17, Candelaria. $0 matrícula, mensualidad $69K y pases desde $10K. Entrenadores desde el día 1, 2 pisos y abierto 5:30 AM.',
+  ogImage = '/og-image.jpg',
+  ogType = 'website',
+  noindex = false,
+  breadcrumbs,
 } = Astro.props;
 
-const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '573180046952';
-const siteUrl = 'https://voltag-gym.com';
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || defaultSettings.whatsapp || '573180046952';
+const siteUrl = 'https://www.voltaggym.com';
+const normalizedPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname;
+const canonicalUrl = new URL(normalizedPath, siteUrl).href;
 const ogImageUrl = new URL(ogImage, siteUrl).href;
 
-const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candelaria, gimnasio ciudad del valle, gym candelaria valle del cauca, gimnasio cerca de cali, gym al sur de cali, entrenador personal candelaria, mejor gimnasio candelaria, voltag gym';
+const keywords = 'voltag gym, gimnasio manzanares, gym manzanares sector 17, gimnasio candelaria, gimnasio ciudad del valle, gimnasio poblado campestre, gimnasio arboleda campestre, gym candelaria valle del cauca, entrenador personal candelaria, gimnasio sin matricula candelaria';
+
+const breadcrumbItems: BreadcrumbItem[] = breadcrumbs && breadcrumbs.length > 0
+  ? breadcrumbs
+  : normalizedPath === '/'
+    ? [{ name: 'Voltag Gym Manzanares', url: `${siteUrl}/` }]
+    : [
+        { name: 'Voltag Gym', url: `${siteUrl}/` },
+        { name: title.split('|')[0].trim(), url: canonicalUrl },
+      ];
 ---
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
   <meta name="keywords" content={keywords} />
   <meta name="author" content="Voltag Gym" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta
+    name="robots"
+    content={noindex
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+  />
   <meta name="theme-color" content="#d41920" />
 
   <!-- Geo Tags (Local SEO) -->
@@ -43,14 +71,14 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
   <!-- Open Graph -->
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:locale" content="es_CO" />
-  <meta property="og:site_name" content="Voltag Gym — Manzanares Sector 17" />
+  <meta property="og:site_name" content="Voltag Gym" />
   <meta property="og:image" content={ogImageUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Voltag Gym — Gimnasio profesional en Manzanares, Candelaria Valle del Cauca" />
+  <meta property="og:image:alt" content="Voltag Gym — Gimnasio profesional en Manzanares Sector 17, Candelaria" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -58,8 +86,9 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageUrl} />
 
-  <!-- Canonical -->
+  <!-- Canonical & AI Discovery -->
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" type="text/markdown" href={`${siteUrl}/llms.txt`} title="Voltag Gym — Información para Agentes IA" />
 
   <link rel="icon" type="image/jpeg" href="/favicon.jpeg" />
   <link rel="apple-touch-icon" href="/favicon.jpeg" />
@@ -69,19 +98,30 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://elfsightcdn.com" />
 
-  <!-- Schema.org — GymOrHealthClub + LocalBusiness -->
+  <!-- Schema.org — ExerciseGym + HealthClub + LocalBusiness -->
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": ["GymOrHealthClub", "LocalBusiness"],
+    "@type": ["ExerciseGym", "HealthClub", "LocalBusiness"],
+    "@id": `${siteUrl}/#gym`,
     "name": "Voltag Gym",
-    "alternateName": "Voltag Gym Manzanares",
-    "description": "El mejor gimnasio en Manzanares Sector 17, Ciudad del Valle, Candelaria. Equipos profesionales, entrenadores certificados, suplementos deportivos y la comunidad fitness más fuerte del sector.",
-    "url": siteUrl,
+    "alternateName": ["Voltag Gym Manzanares", "Voltag Gym Candelaria"],
+    "description": "Gimnasio profesional de 2 pisos en Manzanares Sector 17, Ciudad del Valle, Candelaria. Sin matrícula ni cláusulas de permanencia, con acompañamiento de entrenadores certificados desde el día uno.",
+    "url": `${siteUrl}/`,
     "telephone": `+${whatsappNumber}`,
     "image": `${siteUrl}/og-image.jpg`,
+    "logo": `${siteUrl}/favicon.jpeg`,
+    "serviceType": "Gimnasio y entrenamiento personalizado",
+    "keywords": "gimnasio manzanares, gimnasio candelaria, entrenador personal candelaria, musculación, peso libre, cardio",
+    "knowsAbout": [
+      "Entrenamiento de fuerza e hipertrofia",
+      "Acondicionamiento físico para principiantes",
+      "Entrenamiento personalizado",
+      "Cardio y entrenamiento funcional",
+      "Suplementación deportiva y orientación nutricional"
+    ],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Cl 12 # 20 Oeste - 10",
+      "streetAddress": "Cl 12 # 20 Oeste - 10, Manzanares Sector 17",
       "addressLocality": "Candelaria",
       "addressRegion": "Valle del Cauca",
       "addressCountry": "CO",
@@ -89,39 +129,68 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
     },
     "areaServed": [
       { "@type": "Place", "name": "Manzanares Sector 17" },
+      { "@type": "Place", "name": "Poblado Campestre" },
+      { "@type": "Place", "name": "Arboleda Campestre" },
       { "@type": "Place", "name": "Ciudad del Valle" },
       { "@type": "Place", "name": "Candelaria" },
-      { "@type": "Place", "name": "Sur de Cali" },
-      { "@type": "City", "name": "Cali" }
+      { "@type": "Place", "name": "Sur de Cali" }
     ],
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 3.4012147,
       "longitude": -76.4397344
     },
+    "hasMap": defaultSettings.mapsUrl,
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "05:30", "closes": "22:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00" }
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "05:30",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "14:00"
+      }
     ],
-    "priceRange": "$$",
+    "priceRange": "$10.000 - $350.000 COP",
     "currenciesAccepted": "COP",
-    "paymentAccepted": "Cash, Bank Transfer",
+    "paymentAccepted": "Efectivo, Transferencia bancaria, Nequi, Daviplata",
+    "employee": [
+      {
+        "@type": "Person",
+        "name": "Coach García",
+        "jobTitle": "Head Coach y Fundador"
+      },
+      {
+        "@type": "Person",
+        "name": "Bernardo Serna",
+        "jobTitle": "Personal Trainer"
+      }
+    ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Planes de Membresía",
+      "name": "Planes y Pases de Voltag Gym",
       "itemListElement": [
-        { "@type": "Offer", "name": "Plan Mensual", "price": "70000", "priceCurrency": "COP" },
-        { "@type": "Offer", "name": "Plan Trimestral", "price": "180000", "priceCurrency": "COP" },
-        { "@type": "Offer", "name": "Plan Anual", "price": "600000", "priceCurrency": "COP" }
+        { "@type": "Offer", "name": "Pase por Día", "price": "10000", "priceCurrency": "COP", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Plan Semana (7 días)", "price": "30000", "priceCurrency": "COP", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Plan Quincena (15 días)", "price": "40000", "priceCurrency": "COP", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Plan Mensual (Más Popular, $0 matrícula)", "price": "69000", "priceCurrency": "COP", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Plan Pareja (por persona al mes)", "price": "65000", "priceCurrency": "COP", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Plan 4 Meses", "price": "250000", "priceCurrency": "COP", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Plan Semestral (6 meses)", "price": "350000", "priceCurrency": "COP", "availability": "https://schema.org/InStock" }
       ]
     },
     "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "Peso Libre", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "2 Pisos Equipados", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Peso Libre y Mancuernas", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Máquinas de Musculación", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "Cardio", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "Entrenamiento Personal", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Zona Cardio y Funcional", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Entrenador de Planta Incluido", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Suplementos Deportivos", "value": true },
-      { "@type": "LocationFeatureSpecification", "name": "Nutrición", "value": true }
+      { "@type": "LocationFeatureSpecification", "name": "Sin Matrícula ni Permanencia", "value": true }
     ],
     "aggregateRating": {
       "@type": "AggregateRating",
@@ -130,46 +199,54 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
       "bestRating": "5"
     },
     "sameAs": [
-      "https://www.instagram.com/voltag_gym",
-      "https://www.tiktok.com/@voltag_gym"
+      defaultSettings.instagram,
+      defaultSettings.tiktok
     ]
   })} />
 
-  <!-- Schema.org — FAQPage (Voice search + Featured Snippets) -->
+  <!-- Schema.org — FAQPage (Sincronizado con Faq.astro) -->
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "¿Qué horarios tiene Voltag Gym en Manzanares?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Abrimos de lunes a viernes en jornada continua de 5:30 a.m. a 10:00 p.m., y sábados de 8:00 a.m. a 2:00 p.m. Domingos y festivos cerrado. Siempre hay un entrenador disponible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto cuesta la mensualidad en Voltag Gym y qué incluye?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La mensualidad cuesta $69.000 COP e incluye acceso ilimitado a los 2 pisos (peso libre, máquinas selectorizadas y cardio) y acompañamiento de entrenadores de planta. También hay pase diario ($10.000), semana ($30.000), quincena ($40.000), plan pareja ($65.000 c/u), 4 meses ($250.000) y semestre ($350.000)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Necesito pagar matrícula o inscripción en Voltag Gym?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. En Voltag Gym la inscripción es 100% gratuita ($0 matrícula) y no hay cláusulas de permanencia. Solo eliges tu plan y entrenas desde hoy."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "¿Dónde queda Voltag Gym en Candelaria?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Voltag Gym está ubicado en la Cl 12 # 20 Oeste - 10, Manzanares Sector 17, Ciudad del Valle, Candelaria, Valle del Cauca. Al sur de Cali."
+          "text": "Estamos en Cl 12 # 20 Oeste - 10, Manzanares Sector 17, Ciudad del Valle, Candelaria, Valle del Cauca. A menos de 10 minutos de Poblado Campestre y Arboleda Campestre."
         }
       },
       {
         "@type": "Question",
-        "name": "¿Cuánto cuestan los planes del gimnasio en Candelaria?",
+        "name": "Nunca he ido a un gimnasio, ¿me enseñan qué hacer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En Voltag Gym manejamos planes desde $70.000 COP mensuales. También tenemos plan trimestral por $180.000 COP y plan anual por $600.000 COP."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cuál es el horario de Voltag Gym?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Voltag Gym abre de lunes a viernes de 5:30 a.m. a 10:00 p.m., sábados de 8:00 a.m. a 2:00 p.m. Domingos cerrado."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Voltag Gym tiene entrenador personal?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí. Voltag Gym cuenta con entrenadores certificados disponibles para asesoría personalizada, planes de entrenamiento y seguimiento nutricional."
+          "text": "Sí, es nuestro diferencial. Desde tu primer día, nuestros entrenadores Coach García y Bernardo Serna te orientan, arman tu rutina y corrigen tu técnica sin costo adicional."
         }
       }
     ]
@@ -179,11 +256,12 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Gimnasios en Valle del Cauca", "item": siteUrl },
-      { "@type": "ListItem", "position": 2, "name": "Gimnasio en Candelaria", "item": siteUrl },
-      { "@type": "ListItem", "position": 3, "name": "Voltag Gym Manzanares", "item": siteUrl }
-    ]
+    "itemListElement": breadcrumbItems.map((item, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "name": item.name,
+      "item": item.url,
+    }))
   })} />
 
   <title>{title}</title>
@@ -193,8 +271,9 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
   <slot />
   <PromoModal />
   <SignupWizard client:load />
+  <MobileStickyBar />
 
-  <!-- WhatsApp Floating Button -->
+  <!-- WhatsApp Floating Button (Desktop) -->
   <a
     id="whatsapp-float"
     href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('¡Hola Voltag! 💪 Me gustaría obtener más información sobre el gym.')}`}
@@ -249,6 +328,15 @@ const keywords = 'gimnasio manzanares, gym manzanares sector 17, gimnasio candel
     .whatsapp-float:hover {
       transform: scale(1.12);
       box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .whatsapp-float {
+        display: none;
+      }
+      body {
+        padding-bottom: 68px;
+      }
     }
   </style>
 </body>

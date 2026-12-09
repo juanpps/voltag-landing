@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import defaultSettings from '../data/settings.json';
+
+export const prerender = true;
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || defaultSettings.whatsapp || '573180046952';
+---
+
+<Layout
+  title="Contacto y Ubicación | Voltag Gym Manzanares, Candelaria"
+  description="Contáctanos por WhatsApp (+57 318 004 6952) o visítanos en Cl 12 # 20 Oeste - 10, Manzanares Sector 17, Candelaria. Abiertos desde las 5:30 AM."
+  breadcrumbs={[
+    { name: 'Voltag Gym', url: 'https://www.voltaggym.com/' },
+    { name: 'Contacto', url: 'https://www.voltaggym.com/contact' },
+  ]}
+>
+  <Nav />
+  <main class="trust-page">
+    <div class="container trust-page__container">
+      <div class="section-badge">Contacto Directo</div>
+      <h1 class="trust-page__title">Visítanos o <span>Escríbenos Hoy</span></h1>
+      <p class="trust-page__lead">
+        ¿Tienes dudas sobre nuestros planes, horarios o cómo llegar desde Poblado Campestre, Arboleda Campestre,
+        Ciudad del Valle o cualquier sector de Manzanares? Nuestro equipo responde directo por WhatsApp y en recepción.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h2>Dirección Física</h2>
+          <p>
+            <strong>Voltag Gym</strong><br />
+            Cl 12 # 20 Oeste - 10, Manzanares Sector 17<br />
+            Ciudad del Valle, Candelaria, Valle del Cauca, Colombia (CP 763042)
+          </p>
+          <a href={defaultSettings.mapsUrl} target="_blank" rel="noopener noreferrer" class="contact-link">
+            Abrir ruta en Google Maps →
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <h2>Horarios de Atención</h2>
+          <p>
+            <strong>Lunes a Viernes:</strong> 5:30 AM – 10:00 PM (jornada continua)<br />
+            <strong>Sábados:</strong> 8:00 AM – 2:00 PM<br />
+            <strong>Domingos y Festivos:</strong> Cerrado
+          </p>
+          <p class="contact-note">Siempre hay entrenador de planta disponible en tu horario.</p>
+        </div>
+
+        <div class="contact-card">
+          <h2>WhatsApp y Redes Oficiales</h2>
+          <p>
+            <strong>WhatsApp Oficial:</strong>{' '}
+            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" class="contact-link">
+              +57 318 004 6952
+            </a><br />
+            <strong>Instagram:</strong>{' '}
+            <a href={defaultSettings.instagram} target="_blank" rel="noopener noreferrer" class="contact-link">
+              @voltag_gym
+            </a><br />
+            <strong>TikTok:</strong>{' '}
+            <a href={defaultSettings.tiktok} target="_blank" rel="noopener noreferrer" class="contact-link">
+              @voltag_gym
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="trust-cta">
+        <a
+          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('¡Hola Voltag! 💪 Quisiera agendar una visita o recibir información de los planes.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Escribir por WhatsApp Ahora
+        </a>
+        <a href="/#planes" class="btn btn-secondary">Ver Planes y Precios</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .trust-page {
+    background: var(--black);
+    padding-top: calc(var(--nav-height) + 64px);
+    padding-bottom: 96px;
+  }
+  .trust-page__container {
+    max-width: 960px;
+  }
+  .trust-page__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 4.6rem);
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .trust-page__title span { color: var(--red); }
+  .trust-page__lead {
+    color: var(--gray-light);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 44px;
+    max-width: 720px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+  .contact-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 3px solid var(--red);
+    padding: 28px;
+  }
+  .contact-card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .contact-card p {
+    color: var(--gray-light);
+    font-size: 0.94rem;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+  .contact-note {
+    color: var(--gray);
+    font-size: 0.85rem !important;
+  }
+  .contact-link {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .contact-link:hover {
+    text-decoration: underline;
+  }
+  .trust-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .trust-cta .btn { text-decoration: none; }
+</style>

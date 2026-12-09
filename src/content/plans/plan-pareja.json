@@ -1,0 +1,19 @@
+{
+  "name": "Plan Pareja",
+  "order": 5,
+  "category": "memberships",
+  "price": "65K",
+  "period": "c/u por mes",
+  "featured": false,
+  "badge": "Dúo",
+  "mathTitle": "",
+  "mathNote": "",
+  "features": [
+    "Inscribiéndose juntos",
+    "Ahorro de .000 mensuales",
+    "Todos los beneficios individuales incluidos",
+    "Motivación doble en cada entreno"
+  ],
+  "ctaText": "Entrenar en Pareja",
+  "whatsappMsg": "¡Hola Voltag! 👥 Nos interesa entrenar con el PLAN PAREJA."
+}

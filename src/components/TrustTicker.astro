@@ -1,0 +1,53 @@
+---
+const items = [
+  '⚡ $0 MATRÍCULA',
+  '★ 5.0 EN GOOGLE (+50 RESEÑAS)',
+  '🏋️ 2 PISOS EQUIPADOS',
+  '⏰ ABIERTO 5:30 AM – 10:00 PM',
+  '🤝 ENTRENADOR DESDE EL DÍA 1',
+  '🔥 SIN CLÁUSULAS DE PERMANENCIA',
+  '📍 MANZANARES SECTOR 17 · CANDELARIA',
+];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {[...items, ...items].map((item) => (
+      <span class="ticker__item">{item}</span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker {
+    background: linear-gradient(90deg, #13080a 0%, #1d0a0d 50%, #13080a 100%);
+    border-top: 1px solid rgba(225, 29, 38, 0.28);
+    border-bottom: 1px solid rgba(225, 29, 38, 0.28);
+    overflow: hidden;
+    padding: 14px 0;
+    position: relative;
+    z-index: 4;
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    gap: 44px;
+    animation: marqueeScroll 32s linear infinite;
+  }
+
+  .ticker__item {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--white);
+    white-space: nowrap;
+    opacity: 0.92;
+  }
+
+  .ticker:hover .ticker__track {
+    animation-play-state: paused;
+  }
+</style>

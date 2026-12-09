@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import aboutImg from '../assets/images/about/about-founder.jpg';
-import aboutGroup1 from '../assets/images/about/about-group-1.jpg';
-import aboutGroup2 from '../assets/images/about/about-group-2.jpg';
+import { getSiteMedia } from '../utils/keystatic';
+
+const media = await getSiteMedia();
 ---
 
 <section class="about" id="nosotros">
@@ -11,13 +10,10 @@ import aboutGroup2 from '../assets/images/about/about-group-2.jpg';
       <!-- Image Gallery Column -->
       <div class="about__gallery reveal">
         <div class="about__gallery-item about__gallery-item--main">
-          <Image
-            src={aboutImg}
+          <img
+            src={media.aboutMain}
             alt="Equipo fundador de Voltag Gym"
-            width={600}
-            height={500}
-            quality={80}
-            format="webp"
+            loading="lazy"
             class="about__gallery-img"
           />
           <div class="about__gallery-overlay"></div>
@@ -28,32 +24,26 @@ import aboutGroup2 from '../assets/images/about/about-group-2.jpg';
             <span class="about__badge-label">Since</span>
           </div>
         </div>
-        <div class="about__gallery-item">
-          <Image
-            src={aboutGroup1}
-            alt="Grupo de miembros de Voltag Gym entrenando juntos"
-            width={400}
-            height={400}
-            quality={75}
-            format="webp"
-            class="about__gallery-img"
+        <div class="about__gallery-item about__gallery-item--sub">
+          <img
+            src={media.aboutLeft}
+            alt="Miembros de Voltag Gym entrenando en la zona de peso libre"
+            loading="lazy"
+            class="about__gallery-img about__gallery-img--people"
           />
           <div class="about__gallery-overlay"></div>
           <div class="about__gallery-label">La Familia</div>
           <div class="about__gallery-corner"></div>
         </div>
-        <div class="about__gallery-item">
-          <Image
-            src={aboutGroup2}
-            alt="Comunidad Voltag Gym posando en el segundo piso"
-            width={400}
-            height={400}
-            quality={75}
-            format="webp"
-            class="about__gallery-img"
+        <div class="about__gallery-item about__gallery-item--sub">
+          <img
+            src={media.aboutRight}
+            alt="Sin sacrificio no hay victoria — Comunidad Voltag Gym bajo luces hexagonales"
+            loading="lazy"
+            class="about__gallery-img about__gallery-img--people"
           />
           <div class="about__gallery-overlay"></div>
-          <div class="about__gallery-label">Comunidad</div>
+          <div class="about__gallery-label">Sin Sacrificio</div>
           <div class="about__gallery-corner"></div>
         </div>
       </div>
@@ -120,7 +110,7 @@ import aboutGroup2 from '../assets/images/about/about-group-2.jpg';
   .about__gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 14px;
   }
 
   .about__gallery-item--main {
@@ -131,6 +121,13 @@ import aboutGroup2 from '../assets/images/about/about-group-2.jpg';
     position: relative;
     overflow: hidden;
     cursor: pointer;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
+  }
+
+  .about__gallery-item--sub {
+    aspect-ratio: 4 / 4.4;
   }
 
   .about__gallery-img {
@@ -138,19 +135,25 @@ import aboutGroup2 from '../assets/images/about/about-group-2.jpg';
     height: auto;
     display: block;
     transition: all 0.7s var(--transition);
-    filter: saturate(0.7) brightness(0.85);
+    filter: saturate(0.95) brightness(0.92) contrast(1.04);
+  }
+
+  .about__gallery-img--people {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
   }
 
   .about__gallery-item:hover .about__gallery-img {
-    transform: scale(1.1);
-    filter: saturate(1) brightness(0.7);
+    transform: scale(1.06);
+    filter: saturate(1.08) brightness(0.98) contrast(1.06);
   }
 
   .about__gallery-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(5,5,5,0.7), transparent 60%);
-    opacity: 0;
+    background: linear-gradient(to top, rgba(5,5,5,0.78) 0%, rgba(5,5,5,0.12) 45%, transparent 100%);
+    opacity: 0.7;
     transition: opacity 0.4s;
   }
 
@@ -256,13 +259,14 @@ import aboutGroup2 from '../assets/images/about/about-group-2.jpg';
   }
 
   .about__feature-icon {
-    min-width: 44px;
-    height: 44px;
+    min-width: 46px;
+    height: 46px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(230, 57, 70, 0.08);
-    border: 1px solid rgba(230, 57, 70, 0.2);
+    background: rgba(225, 29, 38, 0.12);
+    border: 1px solid rgba(225, 29, 38, 0.28);
   }
 
   .about__feature strong {

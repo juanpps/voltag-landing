@@ -1,0 +1,12 @@
+{
+  "name": "García",
+  "order": 1,
+  "role": "Head Coach — Fundador",
+  "photo": "/uploads/coaches/coach-garcia.png",
+  "bio": "Apasionado por el fitness y la transformación personal. Fundador de Voltag Gym con años de experiencia en entrenamiento de fuerza, hipertrofia y acondicionamiento físico.",
+  "specialties": [
+    "Fuerza",
+    "Hipertrofia",
+    "Nutrición"
+  ]
+}

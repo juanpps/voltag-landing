@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+export const prerender = true;
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || '573180046952';
+---
+
+<Layout
+  title="Sobre Voltag Gym | Historia, Entrenadores y Filosofía en Candelaria"
+  description="Conoce la historia de Voltag Gym en Manzanares Sector 17, Candelaria. Dos pisos de equipo profesional, comunidad real y acompañamiento desde el día uno con Coach García y Bernardo Serna."
+  breadcrumbs={[
+    { name: 'Voltag Gym', url: 'https://www.voltaggym.com/' },
+    { name: 'Sobre Nosotros', url: 'https://www.voltaggym.com/about' },
+  ]}
+>
+  <Nav />
+  <main class="trust-page">
+    <div class="container trust-page__container">
+      <div class="section-badge">Sobre Nosotros</div>
+      <h1 class="trust-page__title">El Gimnasio Que <span>Manzanares Merecía</span></h1>
+      <p class="trust-page__lead">
+        Voltag Gym nació en 2024 en el corazón de Manzanares Sector 17, Ciudad del Valle (Candelaria, Valle del Cauca)
+        con una convicción simple: ninguna persona del sector debería perder horas viajando a Cali ni pagar matrículas
+        abusivas para entrenar en un espacio serio, limpio y bien equipado.
+      </p>
+
+      <div class="trust-grid">
+        <article class="trust-card">
+          <h2>Nuestra Promesa: Acompañamiento Desde el Día 1</h2>
+          <p>
+            En la mayoría de gimnasios tradicionales pagas tu mensualidad y te dejan solo frente a las máquinas.
+            En Voltag Gym ocurre lo contrario: desde tu primer día, nuestros entrenadores certificados
+            <strong>Coach García</strong> (Head Coach y Fundador) y <strong>Bernardo Serna</strong> (Personal Trainer)
+            evalúan tu nivel, te ayudan a estructurar tu rutina y corrigen tu técnica en cada sesión sin cobros ocultos.
+          </p>
+        </article>
+
+        <article class="trust-card">
+          <h2>Instalaciones de 2 Pisos en Tu Barrio</h2>
+          <p>
+            Contamos con dos pisos completamente dotados con maquinaria de grado comercial, zona amplia de peso libre,
+            espacio de cardio y entrenamiento funcional, iluminación hexagonal y tienda interna de suplementación
+            deportiva. Todo pensado para reducir tiempos de espera en horas pico y mantener un ambiente enfocado.
+          </p>
+        </article>
+
+        <article class="trust-card">
+          <h2>Los 4 Pilares de la Comunidad Voltag</h2>
+          <ul>
+            <li><strong>Comunidad:</strong> Aquí todos se saludan, se apoyan y celebran cada logro personal.</li>
+            <li><strong>Unión sin egos:</strong> Principiantes y avanzados entrenan en el mismo equipo y con respeto.</li>
+            <li><strong>Trato de familia:</strong> Conocemos tu nombre, tus objetivos y te hacemos seguimiento real.</li>
+            <li><strong>Transparencia total:</strong> $0 matrícula, sin cláusulas de permanencia y precios claros desde $10K/día o $69K/mes.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="trust-cta">
+        <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('¡Hola Voltag! 💪 Quiero conocer el gimnasio y empezar a entrenar.')}`} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Hablar por WhatsApp
+        </a>
+        <a href="/#planes" class="btn btn-secondary">Ver Planes Vigentes</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .trust-page {
+    background: var(--black);
+    padding-top: calc(var(--nav-height) + 64px);
+    padding-bottom: 96px;
+  }
+  .trust-page__container {
+    max-width: 900px;
+  }
+  .trust-page__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 4.6rem);
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .trust-page__title span {
+    color: var(--red);
+  }
+  .trust-page__lead {
+    color: var(--gray-light);
+    font-size: 1.08rem;
+    line-height: 1.85;
+    margin-bottom: 48px;
+  }
+  .trust-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .trust-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 3px solid var(--red);
+    padding: 32px;
+  }
+  .trust-card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .trust-card p, .trust-card li {
+    color: var(--gray-light);
+    font-size: 0.96rem;
+    line-height: 1.8;
+  }
+  .trust-card ul {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .trust-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .trust-cta .btn {
+    text-decoration: none;
+  }
+</style>

@@ -1,28 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import coachGarcia from '../assets/images/coaches/coach-garcia.png';
-import coachSegundo from '../assets/images/coaches/coach-segundo.png';
+import { getKeystaticTrainers } from '../utils/keystatic';
 
-const secondTrainerName = import.meta.env.PUBLIC_SECOND_TRAINER_NAME || 'Thaiber';
-
-const trainers = [
-  {
-    name: 'García',
-    role: 'Head Coach — Fundador',
-    bio: 'Apasionado por el fitness y la transformación personal. Fundador de Voltag Gym con años de experiencia en entrenamiento de fuerza y acondicionamiento físico.',
-    photo: coachGarcia,
-    alt: 'Coach García - Head Coach y Fundador de Voltag Gym en Manzanares',
-    specialties: ['Fuerza', 'Hipertrofia', 'Nutrición'],
-  },
-  {
-    name: secondTrainerName,
-    role: 'Personal Trainer',
-    bio: 'Entrenador certificado especializado en transformación corporal y entrenamiento funcional. Tu guía para alcanzar resultados que nunca imaginaste.',
-    photo: coachSegundo,
-    alt: `Coach ${secondTrainerName} - Personal Trainer en Voltag Gym`,
-    specialties: ['Funcional', 'Cardio', 'Resistencia'],
-  },
-];
+const trainers = await getKeystaticTrainers();
 ---
 
 <section class="trainers" id="entrenadores">
@@ -42,13 +21,10 @@ const trainers = [
           {/* Portrait */}
           <div class="trainers__card-portrait">
             <div class="trainers__card-portrait-bg"></div>
-            <Image
+            <img
               src={trainer.photo}
-              alt={trainer.alt}
-              width={460}
-              height={560}
-              quality={90}
-              format="webp"
+              alt={`Coach ${trainer.name} - ${trainer.role} en Voltag Gym Manzanares`}
+              loading="lazy"
               class="trainers__card-img"
             />
             <div class="trainers__card-portrait-ring"></div>
@@ -95,21 +71,24 @@ const trainers = [
 
   /* ── Card ─────────────────────────────────────────── */
   .trainers__card {
-    background: var(--dark-card);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, var(--dark-card) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     padding: 48px 36px 40px;
     position: relative;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
     transition: all 0.5s var(--transition);
   }
 
   .trainers__card:hover {
-    border-color: rgba(212, 25, 32, 0.25);
+    border-color: rgba(225, 29, 38, 0.42);
     transform: translateY(-8px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--card-shadow-hover);
   }
 
   /* Slide-in from left / right */
@@ -252,14 +231,15 @@ const trainers = [
 
   .trainers__tag {
     font-family: var(--font-heading);
-    font-size: 0.65rem;
-    font-weight: 600;
+    font-size: 0.72rem;
+    font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 7px 18px;
-    border: 1px solid rgba(212, 25, 32, 0.25);
-    color: var(--red);
-    background: rgba(212, 25, 32, 0.05);
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(225, 29, 38, 0.3);
+    color: #ff5860;
+    background: rgba(225, 29, 38, 0.1);
     display: inline-flex;
     align-items: center;
     gap: 6px;

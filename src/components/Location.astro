@@ -106,13 +106,14 @@ const mapsUrl = import.meta.env.PUBLIC_GOOGLE_MAPS_URL || 'https://maps.app.goo.
   }
 
   .location__info-icon {
-    min-width: 44px;
-    height: 44px;
+    min-width: 46px;
+    height: 46px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(230, 57, 70, 0.08);
-    border: 1px solid rgba(230, 57, 70, 0.15);
+    background: rgba(225, 29, 38, 0.12);
+    border: 1px solid rgba(225, 29, 38, 0.28);
   }
 
   .location__info-item strong {
@@ -152,8 +153,10 @@ const mapsUrl = import.meta.env.PUBLIC_GOOGLE_MAPS_URL || 'https://maps.app.goo.
 
   .location__map {
     position: relative;
-    height: 400px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    height: 420px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--card-shadow);
     overflow: hidden;
   }
 

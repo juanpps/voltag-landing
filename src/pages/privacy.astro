@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+export const prerender = true;
+---
+
+<Layout
+  title="Política de Privacidad y Tratamiento de Datos | Voltag Gym"
+  description="Política de privacidad y protección de datos personales de Voltag Gym en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia."
+  breadcrumbs={[
+    { name: 'Voltag Gym', url: 'https://www.voltaggym.com/' },
+    { name: 'Política de Privacidad', url: 'https://www.voltaggym.com/privacy' },
+  ]}
+>
+  <Nav />
+  <main class="trust-page">
+    <div class="container trust-page__container">
+      <div class="section-badge">Legal y Privacidad</div>
+      <h1 class="trust-page__title">Política de <span>Privacidad</span></h1>
+      <p class="trust-page__lead">
+        En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong> y el <strong>Decreto 1377 de 2013</strong>
+        de la República de Colombia, <strong>Voltag Gym</strong> (ubicado en Cl 12 # 20 Oeste - 10, Manzanares Sector 17,
+        Candelaria, Valle del Cauca) informa a sus usuarios, visitantes y afiliados los lineamientos para el tratamiento
+        de datos personales.
+      </p>
+
+      <div class="legal-sections">
+        <section class="legal-block">
+          <h2>1. Finalidad de los Datos Recopilados</h2>
+          <p>
+            Los datos proporcionados voluntariamente por el usuario a través de nuestra página web o canal oficial de
+            WhatsApp (+57 318 004 6952) se utilizan exclusivamente para: gestionar solicitudes de información, agendar
+            visitas al gimnasio, formalizar inscripciones presenciales, realizar seguimiento de membresías y comunicar
+            novedades de horarios o promociones autorizadas.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>2. Confidencialidad y No Cesión a Terceros</h2>
+          <p>
+            Voltag Gym garantiza la confidencialidad y seguridad de la información personal. No vendemos, alquilamos ni
+            compartimos datos personales con terceros ajenos a la operación del gimnasio, salvo mandato legal o
+            autorización expresa del titular.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>3. Derechos del Titular (Habeas Data)</h2>
+          <p>
+            Como titular de tus datos personales tienes derecho en cualquier momento a conocer, actualizar, rectificar
+            y solicitar la supresión de tus datos, así como revocar la autorización otorgada para su tratamiento.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>4. Canal de Atención para Solicitudes</h2>
+          <p>
+            Para ejercer tus derechos de Habeas Data o resolver inquietudes sobre esta política, puedes escribirnos
+            directamente a nuestro WhatsApp oficial <a href="https://wa.me/573180046952" target="_blank" rel="noopener noreferrer">+57 318 004 6952</a>
+            o acercarte a la recepción de Voltag Gym en Cl 12 # 20 Oeste - 10, Manzanares Sector 17, Candelaria.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .trust-page {
+    background: var(--black);
+    padding-top: calc(var(--nav-height) + 64px);
+    padding-bottom: 96px;
+  }
+  .trust-page__container {
+    max-width: 860px;
+  }
+  .trust-page__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 4.4rem);
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .trust-page__title span { color: var(--red); }
+  .trust-page__lead {
+    color: var(--gray-light);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 40px;
+  }
+  .legal-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .legal-block {
+    background: var(--dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 28px 32px;
+  }
+  .legal-block h2 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .legal-block p {
+    color: var(--gray-light);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  .legal-block a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>

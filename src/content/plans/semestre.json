@@ -1,0 +1,20 @@
+{
+  "name": "Semestre",
+  "order": 7,
+  "category": "memberships",
+  "price": "350K",
+  "period": "/semestre",
+  "featured": false,
+  "badge": "Mejor Valor",
+  "mathTitle": "Ahorras .000",
+  "mathNote": "El mes te sale a .300",
+  "features": [
+    "El mes te sale a solo .300",
+    "Ahorras .000 en total",
+    "Acceso total a ambos pisos",
+    "Seguimiento de entrenadores",
+    "Congelación hasta por 30 días"
+  ],
+  "ctaText": "Inscribirme al Semestre",
+  "whatsappMsg": "¡Hola Voltag! 🏆 Quiero el plan SEMESTRAL con descuento."
+}
