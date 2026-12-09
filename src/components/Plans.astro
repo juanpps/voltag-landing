@@ -6,4 +6,4 @@ const plans = await getKeystaticPlans();
 const settings = await getSiteSettings();
 ---
 
-<ReactPlans client:load initialPlans={plans} whatsappNumber={settings.whatsapp} />
+<ReactPlans client:visible initialPlans={plans} whatsappNumber={settings.whatsapp} />

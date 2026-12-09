@@ -49,13 +49,33 @@ const featuredReviews = [
       </a>
     </div>
 
-    <!-- Elfsight Google Reviews Live Widget -->
-    <div class="testimonials__widget reveal" style="transition-delay: 0.1s; margin-top: 32px;">
-      <script src="https://elfsightcdn.com/platform.js" async></script>
+    <!-- Elfsight Google Reviews Live Widget (loaded only when scrolled into view) -->
+    <div class="testimonials__widget reveal" id="elfsight-reviews-container" style="transition-delay: 0.1s; margin-top: 32px;">
       <div class="elfsight-app-7cd4b57f-3965-4c92-8df8-51cc67e5e53a" data-elfsight-app-lazy></div>
     </div>
   </div>
 </section>
+
+<script>
+  const container = document.getElementById('elfsight-reviews-container');
+  if (container && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          if (!document.querySelector('script[src*="elfsightcdn.com/platform.js"]')) {
+            const s = document.createElement('script');
+            s.src = 'https://elfsightcdn.com/platform.js';
+            s.async = true;
+            document.body.appendChild(s);
+          }
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    io.observe(container);
+  }
+</script>
 
 <style>
   .testimonials {

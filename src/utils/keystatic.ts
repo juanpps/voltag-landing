@@ -15,14 +15,14 @@ export async function getSiteSettings() {
 
 export async function getSiteMedia() {
   const defaults = {
-    heroBg: '/uploads/site/hero-gym.jpg',
-    heroCard: '/uploads/gallery/voltag-fachada-noche.jpg',
-    aboutMain: '/uploads/site/about-founder.jpg',
-    aboutLeft: '/uploads/site/about-comunidad.jpg',
-    aboutRight: '/uploads/site/about-sin-sacrificio.jpg',
-    communityMain: '/uploads/site/community-familia.jpg',
-    communityTopRight: '/uploads/site/community-celebracion.jpg',
-    communityBottomRight: '/uploads/site/community-hug.jpg',
+    heroBg: '/uploads/site/hero-gym.webp',
+    heroCard: '/uploads/gallery/voltag-fachada-noche.webp',
+    aboutMain: '/uploads/site/about-founder.webp',
+    aboutLeft: '/uploads/site/about-comunidad.webp',
+    aboutRight: '/uploads/site/about-sin-sacrificio.webp',
+    communityMain: '/uploads/site/community-familia.webp',
+    communityTopRight: '/uploads/site/community-celebracion.webp',
+    communityBottomRight: '/uploads/site/community-hug.webp',
   };
   try {
     const data = await reader.singletons.siteMedia.read();
@@ -86,7 +86,7 @@ export async function getKeystaticTrainers() {
           name: e.entry.name,
           order: e.entry.order ?? 99,
           role: e.entry.role,
-          photo: e.entry.photo || '/uploads/coaches/coach-garcia.png',
+          photo: e.entry.photo || '/uploads/coaches/coach-garcia.webp',
           bio: e.entry.bio,
           specialties: [...(e.entry.specialties || [])],
         }))
@@ -100,7 +100,7 @@ export async function getKeystaticTrainers() {
       name: 'García',
       order: 1,
       role: 'Head Coach — Fundador',
-      photo: '/uploads/coaches/coach-garcia.png',
+      photo: '/uploads/coaches/coach-garcia.webp',
       bio: 'Apasionado por el fitness y la transformación personal. Fundador de Voltag Gym con años de experiencia en entrenamiento de fuerza, hipertrofia y acondicionamiento físico.',
       specialties: ['Fuerza', 'Hipertrofia', 'Nutrición'],
     },
@@ -109,7 +109,7 @@ export async function getKeystaticTrainers() {
       name: 'Bernardo Serna',
       order: 2,
       role: 'Personal Trainer',
-      photo: '/uploads/coaches/coach-bernardo.png',
+      photo: '/uploads/coaches/coach-bernardo.webp',
       bio: 'Entrenador certificado especializado en transformación corporal, técnica segura y entrenamiento funcional. Tu guía desde el día uno para alcanzar resultados reales.',
       specialties: ['Funcional', 'Cardio', 'Resistencia'],
     },
@@ -125,7 +125,7 @@ export async function getKeystaticGallery() {
           slug: e.slug,
           label: e.entry.label,
           order: e.entry.order ?? 99,
-          image: e.entry.image || '/uploads/gallery/gym-interior-new.jpg',
+          image: e.entry.image || '/uploads/gallery/gym-interior-new.webp',
           alt: e.entry.alt || e.entry.label,
           size: e.entry.size || 'normal',
           focalPoint: e.entry.focalPoint || 'center 22%',

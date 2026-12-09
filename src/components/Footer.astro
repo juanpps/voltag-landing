@@ -2,15 +2,14 @@
 import { Image } from 'astro:assets';
 import logoImg from '../assets/images/logo/logo-white.png';
 
-import DynamicSocials from './DynamicSocials.jsx';
-import DynamicContactLinks from './DynamicContactLinks.jsx';
-import defaultSettings from '../data/settings.json';
+import { getSiteSettings } from '../utils/keystatic';
 
-const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || defaultSettings.whatsapp || '573180046952';
-const instagramUrl = import.meta.env.PUBLIC_INSTAGRAM_URL || defaultSettings.instagram || 'https://www.instagram.com/voltag_gym';
-const tiktokUrl = import.meta.env.PUBLIC_TIKTOK_URL || defaultSettings.tiktok || 'https://www.tiktok.com/@voltag_gym';
-const mapsUrl = import.meta.env.PUBLIC_GOOGLE_MAPS_URL || defaultSettings.mapsUrl || 'https://maps.app.goo.gl/oDdrQTzTKmmzR4d96';
-const globalAddress = defaultSettings.address || 'Cl 12 # 20 Oeste - 10, Manzanares Sector 17, Candelaria';
+const settings = await getSiteSettings();
+const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || settings.whatsapp || '573180046952';
+const instagramUrl = import.meta.env.PUBLIC_INSTAGRAM_URL || settings.instagram || 'https://www.instagram.com/voltag_gym';
+const tiktokUrl = import.meta.env.PUBLIC_TIKTOK_URL || settings.tiktok || 'https://www.tiktok.com/@voltag_gym';
+const mapsUrl = import.meta.env.PUBLIC_GOOGLE_MAPS_URL || settings.mapsUrl || 'https://maps.app.goo.gl/oDdrQTzTKmmzR4d96';
+const globalAddress = settings.address || 'Cl 12 # 20 Oeste - 10, Manzanares Sector 17, Candelaria';
 
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
@@ -64,8 +63,10 @@ const socialLinks = [
         El gimnasio que tu barrio merecía. Equipos profesionales, entrenadores certificados 
         y la comunidad fitness más fuerte de Manzanares, Candelaria.
       </p>
-      <div className="footer__social">
-        <DynamicSocials client:load />
+      <div class="footer__social">
+        {socialLinks.map((item) => (
+          <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label} class="footer__social-link" set:html={item.icon} />
+        ))}
       </div>
     </div>
 
@@ -80,7 +81,12 @@ const socialLinks = [
 
     <div class="footer__contact">
       <h4 class="footer__heading">Contacto</h4>
-      <DynamicContactLinks client:load />
+      <ul class="footer__links">
+        <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="footer__link">+57 318 004 6952</a></li>
+        <li><a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="footer__link">{globalAddress}</a></li>
+        <li><span class="footer__link footer__link--static">{settings.scheduleWeekdays}</span></li>
+        <li><span class="footer__link footer__link--static">{settings.scheduleSaturday}</span></li>
+      </ul>
     </div>
 
     <div class="footer__zones">

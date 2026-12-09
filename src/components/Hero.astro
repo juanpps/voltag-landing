@@ -10,8 +10,10 @@ const settings = await getSiteSettings();
     <img
       src={media.heroBg}
       alt="Interior de Voltag Gym — Gimnasio profesional en Manzanares Sector 17, Candelaria"
+      width="1400"
+      height="933"
       loading="eager"
-      fetchpriority="high"
+      decoding="async"
       class="hero__img"
     />
   </div>
@@ -68,7 +70,11 @@ const settings = await getSiteSettings();
         <img
           src={media.heroCard}
           alt="Fachada iluminada de Voltag Gym en Manzanares Sector 17 con luces hexagonales"
+          width="524"
+          height="1024"
           loading="eager"
+          fetchpriority="high"
+          decoding="async"
           class="hero__card-img"
         />
         <div class="hero__card-shade"></div>
@@ -349,6 +355,10 @@ const settings = await getSiteSettings();
     .hero {
       min-height: auto;
       padding: calc(var(--nav-height) + 22px) 0 40px;
+    }
+
+    .hero__img {
+      animation: none;
     }
 
     .hero__stats {

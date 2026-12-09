@@ -1,5 +1,6 @@
 ---
 import ReactPromoModal from './PromoModal.jsx';
+import promotions from '../content/promotions.json';
 ---
 
-<ReactPromoModal client:load />
+{promotions?.modalActive && <ReactPromoModal client:idle />}
